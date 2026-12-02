@@ -114,6 +114,9 @@ history, so this file records *what* shipped rather than how it got there.
 - **`crossbeam-epoch` 0.9.18 → 0.9.20** — RUSTSEC-2026-0204, an invalid pointer
   dereference in the `fmt::Pointer` impl for `Atomic`/`Shared`, reached
   transitively through `rayon`. Found by the first `cargo deny` run.
+- **`tokio` 1.53.2 → 1.54.1** — RUSTSEC-2026-0386, `AsyncFd`'s safe
+  constructors accept any `AsRawFd`, which violates I/O safety. `bgrt` never
+  uses `AsyncFd`. Lock file only; the `tokio = "1"` requirement is unchanged.
 
 ### Infrastructure
 
