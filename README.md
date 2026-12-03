@@ -32,12 +32,12 @@ Features:
 > (CPU and disk) and two homogeneous Linux machines (CPU). The hybrid-Linux and
 > Windows paths are implemented and behaviour-tested, but nobody has measured
 > their performance yet — see [Limitations](#limitations) and the
-> [list of machines still wanted](docs/BENCHMARKS.md#data-points-still-wanted).
+> [list of machines still wanted](https://github.com/jrobhoward/bgrt/blob/HEAD/docs/BENCHMARKS.md#data-points-still-wanted).
 >
-> Design: [`docs/DESIGN.md`](docs/DESIGN.md) · plan:
-> [`docs/ROADMAP.md`](docs/ROADMAP.md) · results:
-> [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) · state:
-> [`CHANGELOG.md`](CHANGELOG.md).
+> Design: [`docs/DESIGN.md`](https://github.com/jrobhoward/bgrt/blob/HEAD/docs/DESIGN.md) · plan:
+> [`docs/ROADMAP.md`](https://github.com/jrobhoward/bgrt/blob/HEAD/docs/ROADMAP.md) · results:
+> [`docs/BENCHMARKS.md`](https://github.com/jrobhoward/bgrt/blob/HEAD/docs/BENCHMARKS.md) · state:
+> [`CHANGELOG.md`](https://github.com/jrobhoward/bgrt/blob/HEAD/CHANGELOG.md).
 
 ## Usage
 
@@ -74,9 +74,9 @@ spawn onto whichever fits.
 
 Runnable examples (`cargo run --example <name> -p bgrt`):
 
-- [`background_task`](crates/bgrt/examples/background_task.rs) — a low-priority async task.
-- [`mixed_runtimes`](crates/bgrt/examples/mixed_runtimes.rs) — foreground and background runtimes together.
-- [`low_priority_threads`](crates/bgrt/examples/low_priority_threads.rs) — `spawn_thread` and `ThreadBuilder`.
+- [`background_task`](https://github.com/jrobhoward/bgrt/blob/HEAD/crates/bgrt/examples/background_task.rs) — a low-priority async task.
+- [`mixed_runtimes`](https://github.com/jrobhoward/bgrt/blob/HEAD/crates/bgrt/examples/mixed_runtimes.rs) — foreground and background runtimes together.
+- [`low_priority_threads`](https://github.com/jrobhoward/bgrt/blob/HEAD/crates/bgrt/examples/low_priority_threads.rs) — `spawn_thread` and `ThreadBuilder`.
 
 ## Feature flags
 
@@ -112,7 +112,7 @@ run, peaking below `Default`'s clock every time, and drew 3 to 13 times less CPU
 power — 2 to 4 times less per unit of work — at 38% to 64% of the throughput.
 The spread is the efficiency cluster's own clock, which the OS picks; the
 placement is the part that held. Numbers in
-[`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
+[`docs/BENCHMARKS.md`](https://github.com/jrobhoward/bgrt/blob/HEAD/docs/BENCHMARKS.md).
 
 On the disk side, a `Background` reader drops from ~1000 MiB/s to under 10 MiB/s when a foreground app is
 reading too, and leaves that app 93% to 99% of its uncontended throughput; a
@@ -130,13 +130,13 @@ Two results are worth reading before picking a class:
   effect. Where cores share a clock, as on a Raspberry Pi, it holds the clock
   down only while nothing unclamped is busy on the other cores.
 
-[`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) has every table, the commands to run
+[`docs/BENCHMARKS.md`](https://github.com/jrobhoward/bgrt/blob/HEAD/docs/BENCHMARKS.md) has every table, the commands to run
 the harness on each OS, and the machines still missing from the set.
 
 ## Limitations
 
 These are the caveats that change how the library should be used. The reasoning
-and the measurements behind each are in [`docs/DESIGN.md`](docs/DESIGN.md).
+and the measurements behind each are in [`docs/DESIGN.md`](https://github.com/jrobhoward/bgrt/blob/HEAD/docs/DESIGN.md).
 
 - **Classification does not follow threads that dependencies spawn.** A class
   covers the thread `bgrt` created, not threads created later by code running on
@@ -184,7 +184,7 @@ The scope of this library is CPU and block I/O, on all three platforms. One
 control — low-priority CPU with normal I/O, or the reverse — is not offered,
 because two of the three platforms cannot express it. If it is ever needed it
 can be added as an override without breaking anything; the reasoning is in
-[`docs/DESIGN.md`](docs/DESIGN.md#why-one-knob-and-not-two).
+[`docs/DESIGN.md`](https://github.com/jrobhoward/bgrt/blob/HEAD/docs/DESIGN.md#why-one-knob-and-not-two).
 
 GPU will probably never be in scope. No OS exposes a per-thread GPU QoS. The per-API
 priorities that do exist arbitrate contention rather than save energy, and a GPU
@@ -195,7 +195,7 @@ same result.
 
 The API is intended to be small and not expected to change, but the crate is pre-1.0. The
 release plan — a 0.9 preview, then 1.0 after a 60-day evaluation window — is in
-[`docs/ROADMAP.md`](docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/jrobhoward/bgrt/blob/HEAD/docs/ROADMAP.md).
 
 What is committed to now:
 
@@ -223,7 +223,7 @@ cargo deny check                                    # advisories + licences
 cargo run --release -p bgrt-bench -- --duration 3
 ```
 
-Requires Rust 1.85 or newer (edition 2024). [`CLAUDE.md`](CLAUDE.md) has the
+Requires Rust 1.85 or newer (edition 2024). [`CLAUDE.md`](https://github.com/jrobhoward/bgrt/blob/HEAD/CLAUDE.md) has the
 module map and the conventions.
 
 CI runs the suite on Linux, macOS, and Windows, which is where the per-OS
@@ -235,12 +235,12 @@ Dependencies are permissive-licensed and checked for advisories. `cargo deny`
 runs in CI on every push and weekly: RustSec advisories fail the build, and
 licences are checked against an allow-list of permissive licences, so copyleft —
 MPL, LGPL, GPL, AGPL, CDDL — is excluded by omission. The policy and the
-reasoning behind each setting are in [`deny.toml`](deny.toml).
+reasoning behind each setting are in [`deny.toml`](https://github.com/jrobhoward/bgrt/blob/HEAD/deny.toml).
 
 ## License
 
-Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
-[MIT license](LICENSE-MIT) at your option.
+Licensed under either of [Apache License, Version 2.0](https://github.com/jrobhoward/bgrt/blob/HEAD/LICENSE-APACHE) or
+[MIT license](https://github.com/jrobhoward/bgrt/blob/HEAD/LICENSE-MIT) at your option.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted
 for inclusion in this crate by you, as defined in the Apache-2.0 license, shall
