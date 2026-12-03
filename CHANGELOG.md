@@ -3,12 +3,14 @@
 Notable changes to **bgrt**, in the format of
 [Keep a Changelog](https://keepachangelog.com/).
 
-Nothing has been released yet, so everything below is the content of the first
-release. Development ran from 2026-06-13 to 2026-07-26; the per-change reasoning
-is in [`docs/DESIGN.md`](docs/DESIGN.md) and the day-by-day sequence in the git
-history, so this file records *what* shipped rather than how it got there.
+0.9.0 is the first release. Its development ran from 2026-06-13 to
+2026-07-26; the per-change reasoning is in [`docs/DESIGN.md`](docs/DESIGN.md)
+and the day-by-day sequence in the git history, so this file records *what*
+shipped rather than how it got there.
 
-## [Unreleased] — 0.9.0 candidate
+## [Unreleased]
+
+## [0.9.0] - 2026-12-02
 
 ### Added
 

@@ -3,13 +3,12 @@ resolver = "3"
 members = ["crates/bgrt", "crates/bgrt-bench"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.9.0"
 edition = "2024"
 rust-version = "1.85.0"
 license = "MIT OR Apache-2.0"
 authors = ["James Howard <jrobhoward@gmail.com>"]
 repository = "https://github.com/jrobhoward/bgrt"
-homepage = "https://github.com/jrobhoward/bgrt"
 keywords = ["tokio", "scheduler", "energy", "efficiency", "background"]
 categories = ["asynchronous", "concurrency"]
 
@@ -20,7 +19,7 @@ expect_used = "warn"
 
 [workspace.dependencies]
 # Internal crates
-bgrt = { path = "crates/bgrt", version = "0.1.0" }
+bgrt = { path = "crates/bgrt", version = "0.9.0" }
 
 # Async runtime we wrap (Phase 2+)
 tokio = { version = "1", features = ["rt", "rt-multi-thread", "time"] }
@@ -32,7 +31,6 @@ rayon = "1"
 thiserror = "2"
 parking_lot = "0.12"
 tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 # Harness (Phase 5)
 clap = { version = "4", features = ["derive"] }

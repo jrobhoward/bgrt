@@ -63,7 +63,7 @@ dependencies = [
 
 [[package]]
 name = "bgrt"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "libc",
  "rayon",
@@ -76,7 +76,7 @@ dependencies = [
 
 [[package]]
 name = "bgrt-bench"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "bgrt",
  "clap",
