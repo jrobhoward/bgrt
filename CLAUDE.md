@@ -132,7 +132,7 @@ the bottom of the source file with:
 #[path = "lib_tests.rs"]
 mod lib_tests;
 ```
-Integration tests live in `crates/<crate>/tests/`. The `bgrt-bench` integration test (`crates/bgrt-bench/tests/comparison.rs`) runs the harness binary end-to-end via `CARGO_BIN_EXE_bgrt-bench` and asserts background peak MHz ≤ default — peaks, not the means the harness verdict uses, because at 0.3 s `default` runs first from an idle clock and its mean carries the ramp-up. Its disk counterpart asserts **plumbing only** (well-formed report, no read errors, non-zero throughput) — a sub-second run on a shared virtualized CI disk cannot measure `fg_prot%` reliably, so the headline claim is evidenced in `docs/BENCHMARKS.md`, not in CI.
+Integration tests live in `crates/<crate>/tests/`. The `bgrt-bench` integration test (`crates/bgrt-bench/tests/comparison.rs`) runs the harness binary end-to-end via `CARGO_BIN_EXE_bgrt-bench` and asserts background peak MHz is at most 5% above default — peaks, not the means the harness verdict uses, because at 0.3 s `default` runs first from an idle clock and its mean carries the ramp-up. Its disk counterpart asserts **plumbing only** (well-formed report, no read errors, non-zero throughput) — a sub-second run on a shared virtualized CI disk cannot measure `fg_prot%` reliably, so the headline claim is evidenced in `docs/BENCHMARKS.md`, not in CI.
 
 **Test naming:** `subject____condition____result` — exactly four underscores
 between segments. Because consecutive underscores trip `non_snake_case`, every
