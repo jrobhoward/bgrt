@@ -10,6 +10,14 @@ shipped rather than how it got there.
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-11
+
+### Changed
+
+- The README's links and images are absolute GitHub URLs, so they work on
+  crates.io, which resolved the relative ones from the crate's directory and
+  showed broken images. No code change.
+
 ## [0.9.0] - 2026-12-02
 
 ### Added

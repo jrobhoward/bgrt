@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/bgrt", "crates/bgrt-bench"]
 
 [workspace.package]
-version = "0.9.0"
+version = "0.9.1"
 edition = "2024"
 rust-version = "1.85.0"
 license = "MIT OR Apache-2.0"
@@ -19,7 +19,7 @@ expect_used = "warn"
 
 [workspace.dependencies]
 # Internal crates
-bgrt = { path = "crates/bgrt", version = "0.9.0" }
+bgrt = { path = "crates/bgrt", version = "0.9.1" }
 
 # Async runtime we wrap (Phase 2+)
 tokio = { version = "1", features = ["rt", "rt-multi-thread", "time"] }
