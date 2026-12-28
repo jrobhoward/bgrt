@@ -75,7 +75,7 @@ impl PowerStats {
     pub fn efficiency_pct(&self) -> Option<f64> {
         let e = self.e_residency_pct?;
         let p = self.p_residency_pct?;
-        (e + p > 0.0).then(|| e / (e + p) * 100.0)
+        (e + p > 0.0).then_some(e / (e + p) * 100.0)
     }
 
     /// Residency-weighted mean cluster frequency (MHz), if any cluster reported.

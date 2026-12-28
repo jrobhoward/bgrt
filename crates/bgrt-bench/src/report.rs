@@ -210,7 +210,7 @@ impl IoSummary {
         let base_mib_s = baseline.mib_per_s();
         let foreground_mib_s = r.foreground.mib_per_s();
         let foreground_protection_pct =
-            (base_mib_s > 0.0).then(|| foreground_mib_s / base_mib_s * 100.0);
+            (base_mib_s > 0.0).then_some(foreground_mib_s / base_mib_s * 100.0);
 
         Self {
             executor: r.executor.label().to_owned(),

@@ -160,12 +160,12 @@ impl Aggregate {
     /// if no sample had a known core type.
     pub fn efficiency_fraction(&self) -> Option<f64> {
         let classified = self.efficiency + self.performance;
-        (classified > 0).then(|| self.efficiency as f64 / classified as f64)
+        (classified > 0).then_some(self.efficiency as f64 / classified as f64)
     }
 
     /// Mean sampled frequency in MHz, or `None` if no frequency was available.
     pub fn mean_freq_mhz(&self) -> Option<f64> {
-        (self.freq_count > 0).then(|| self.freq_sum as f64 / self.freq_count as f64)
+        (self.freq_count > 0).then_some(self.freq_sum as f64 / self.freq_count as f64)
     }
 
     /// Maximum sampled frequency in MHz, or `None` if no frequency was available.
