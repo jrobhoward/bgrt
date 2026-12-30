@@ -47,7 +47,7 @@ windows-sys = { version = "0.59", features = [
 ] }
 
 # Dev
-rstest = "0.26"
+rstest = "0.29"
 tempfile = "3"
 
 [profile.release]
